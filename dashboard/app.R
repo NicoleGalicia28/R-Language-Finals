@@ -44,9 +44,10 @@ server <- function(input, output) {
   
   # Plot
   output$grade_plot <- renderPlot({
-    ggplot(data, aes(x = as.factor(final_grade), fill = at_risk)) +
+    ggplot(data, aes(x = factor(final_grade), fill = factor(at_risk, levels = c(0, 1)))) +
       geom_bar() +
-      scale_fill_manual(values = c("0" = "#2ecc71", "1" = "#e74c3c"), 
+      scale_fill_manual(values = c("0" = "#2ecc71", "1" = "#e74c3c"),
+                        breaks = c("0", "1"),
                         labels = c("Safe (Grades 3-7)", "At Risk (Grades 0-2)"),
                         name = "Status") +
       theme_minimal() +
